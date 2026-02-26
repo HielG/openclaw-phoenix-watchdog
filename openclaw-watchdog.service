@@ -1,0 +1,18 @@
+[Unit]
+Description=Phoenix Sidecar Watchdog for OpenClaw Gateway
+# Start after gateway, but no BindsTo — watchdog must survive gateway crashes
+After=network.target openclaw-gateway.service
+
+[Service]
+Type=simple
+Environment=NODE_ENV=production
+ExecStart=/usr/bin/node %h/.openclaw/scripts/sidecar-watchdog.js
+Restart=always
+RestartSec=5
+StartLimitInterval=60
+StartLimitBurst=10
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=default.target
